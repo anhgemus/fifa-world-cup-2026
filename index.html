@@ -22,8 +22,10 @@
       </div>
       <div class="nav-links">
         <a href="#countdown">Countdown</a>
+        <a href="#groups">Groups</a>
+        <a href="#fixtures">Fixtures</a>
+        <a href="#bracket">Bracket</a>
         <a href="#hosts">Hosts</a>
-        <a href="#schedule">Schedule</a>
       </div>
     </div>
   </nav>
@@ -48,7 +50,7 @@
   <section class="countdown" id="countdown">
     <div class="countdown-header">
       <h2 class="countdown-title">Kickoff Countdown</h2>
-      <p class="countdown-subtitle">Opening match — July 28 Stadium, Miami</p>
+      <p class="countdown-subtitle">Opening match — Estadio Azteca, Mexico City</p>
     </div>
     <div class="countdown-grid">
       <div class="countdown-card">
@@ -66,6 +68,47 @@
       <div class="countdown-card">
         <div class="countdown-value" id="seconds">00</div>
         <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Groups Section -->
+  <section class="groups" id="groups">
+    <h2 class="section-title">Group Stage</h2>
+    <p class="section-subtitle">12 groups of 4 teams — Top 2 plus 8 best third-placed teams advance</p>
+    <div class="groups-grid" id="groups-grid">
+      <!-- Groups injected by JS -->
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Fixtures Section -->
+  <section class="fixtures" id="fixtures">
+    <h2 class="section-title">Fixtures &amp; Results</h2>
+    <p class="section-subtitle">Group stage match schedule</p>
+    <div class="fixtures-tabs" id="fixtures-tabs">
+      <!-- Tabs injected by JS -->
+    </div>
+    <div class="fixtures-content" id="fixtures-content">
+      <!-- Fixtures injected by JS -->
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Knockout Bracket Section -->
+  <section class="bracket" id="bracket">
+    <h2 class="section-title">Knockout Stage</h2>
+    <p class="section-subtitle">Round of 32 through to the Final</p>
+    <div class="bracket-container">
+      <div class="bracket-rounds">
+        <!-- Bracket injected by JS -->
       </div>
     </div>
   </section>
@@ -95,41 +138,6 @@
         <h3 class="host-name">Mexico</h3>
         <p class="host-cities">3 venues in 3 cities</p>
         <div class="host-badge">3 stadiums</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Divider -->
-  <div class="divider"></div>
-
-  <!-- Schedule Section -->
-  <section class="schedule" id="schedule">
-    <h2 class="section-title">Tournament Timeline</h2>
-    <p class="section-subtitle">64 days of football</p>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-marker develop"></div>
-        <div class="timeline-content">
-          <span class="timeline-label">Group Stage</span>
-          <h3 class="timeline-title">June 11 – June 26</h3>
-          <p class="timeline-desc">48 teams compete in 12 groups. Top 2 from each group plus 8 best third-place teams advance.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-marker preview"></div>
-        <div class="timeline-content">
-          <span class="timeline-label">Knockout</span>
-          <h3 class="timeline-title">June 27 – July 14</h3>
-          <p class="timeline-desc">Round of 32, Round of 16, Quarter-finals, Semi-finals. Single elimination.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-marker ship"></div>
-        <div class="timeline-content">
-          <span class="timeline-label">Final</span>
-          <h3 class="timeline-title">July 19, 2026</h3>
-          <p class="timeline-desc">MetLife Stadium, East Rutherford, New Jersey. The world's biggest stage.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -167,6 +175,7 @@
     </div>
   </footer>
 
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
