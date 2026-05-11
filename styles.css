@@ -1,0 +1,550 @@
+/* ============================================
+   FIFA World Cup 2026 Countdown
+   Design System: Vercel-inspired
+   ============================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Colors */
+  --color-black: #171717;
+  --color-white: #ffffff;
+  --color-gray-600: #4d4d4d;
+  --color-gray-500: #666666;
+  --color-gray-400: #808080;
+  --color-gray-100: #ebebeb;
+  --color-gray-50: #fafafa;
+
+  /* Workflow accent colors */
+  --color-develop: #0a72ef;
+  --color-preview: #de1d8d;
+  --color-ship: #ff5b4f;
+
+  /* Interactive */
+  --color-focus: hsla(212, 100%, 48%, 1);
+  --color-link: #0072f5;
+
+  /* Badge */
+  --badge-bg: #ebf5ff;
+  --badge-text: #0068d6;
+
+  /* Shadows */
+  --shadow-border: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  --shadow-elevation: rgba(0, 0, 0, 0.04) 0px 2px 2px;
+  --shadow-ambient: rgba(0, 0, 0, 0.04) 0px 8px 8px -8px;
+  --shadow-inner-ring: #fafafa 0px 0px 0px 1px;
+  --shadow-card: rgba(0,0,0,0.08) 0px 0px 0px 1px,
+                  rgba(0,0,0,0.04) 0px 2px 2px,
+                  rgba(0,0,0,0.04) 0px 8px 8px -8px,
+                  #fafafa 0px 0px 0px 1px;
+  --shadow-ring-light: rgb(235, 235, 235) 0px 0px 0px 1px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Spacing */
+  --max-width: 1200px;
+  --nav-height: 64px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-black);
+  background: var(--color-white);
+  line-height: 1.5;
+  font-feature-settings: "liga";
+}
+
+/* --- Focus --- */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* --- Navigation --- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: var(--shadow-border);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-logo-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-black);
+  letter-spacing: -0.32px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-600);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-black);
+}
+
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-gradient {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 114, 239, 0.04) 0%,
+    rgba(222, 29, 141, 0.03) 30%,
+    rgba(255, 91, 79, 0.02) 60%,
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  border-radius: 9999px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -2.88px;
+  color: var(--color-black);
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-gray-600);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* --- Divider --- */
+.divider {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+/* --- Countdown Section --- */
+.countdown {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.countdown-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1.28px;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.countdown-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-gray-500);
+  margin-bottom: 48px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.countdown-card {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 32px 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+
+.countdown-card:hover {
+  box-shadow: rgba(0,0,0,0.08) 0px 0px 0px 1px,
+              rgba(0,0,0,0.06) 0px 4px 8px,
+              rgba(0,0,0,0.06) 0px 16px 16px -12px,
+              #fafafa 0px 0px 0px 1px;
+}
+
+.countdown-value {
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 600;
+  letter-spacing: -2.4px;
+  color: var(--color-black);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.countdown-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  letter-spacing: 0.5px;
+}
+
+/* --- Section Titles --- */
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1.28px;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-gray-600);
+  margin-bottom: 48px;
+}
+
+/* --- Hosts Section --- */
+.hosts {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.hosts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.host-card {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+
+.host-card:hover {
+  box-shadow: rgba(0,0,0,0.08) 0px 0px 0px 1px,
+              rgba(0,0,0,0.06) 0px 4px 8px,
+              rgba(0,0,0,0.06) 0px 16px 16px -12px,
+              #fafafa 0px 0px 0px 1px;
+}
+
+.host-flag {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.host-name {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.96px;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.host-cities {
+  font-size: 16px;
+  color: var(--color-gray-600);
+  margin-bottom: 16px;
+}
+
+.host-badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  border-radius: 9999px;
+}
+
+/* --- Schedule / Timeline Section --- */
+.schedule {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.timeline {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.timeline-item:not(:last-child) {
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.timeline-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.timeline-marker.develop {
+  background: var(--color-develop);
+  box-shadow: 0 0 0 4px rgba(10, 114, 239, 0.12);
+}
+
+.timeline-marker.preview {
+  background: var(--color-preview);
+  box-shadow: 0 0 0 4px rgba(222, 29, 141, 0.12);
+}
+
+.timeline-marker.ship {
+  background: var(--color-ship);
+  box-shadow: 0 0 0 4px rgba(255, 91, 79, 0.12);
+}
+
+.timeline-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.96px;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 16px;
+  color: var(--color-gray-600);
+  line-height: 1.6;
+}
+
+/* --- Stats Section --- */
+.stats {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: rgba(0,0,0,0.08) 0px 0px 0px 1px,
+              rgba(0,0,0,0.06) 0px 4px 8px,
+              rgba(0,0,0,0.06) 0px 16px 16px -12px,
+              #fafafa 0px 0px 0px 1px;
+}
+
+.stat-value {
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -2.4px;
+  color: var(--color-black);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+}
+
+/* --- Footer --- */
+.footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+  border-top: 1px solid var(--color-gray-100);
+}
+
+.footer-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  margin-bottom: 4px;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-gray-400);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 24px 64px;
+  }
+
+  .hero-title {
+    letter-spacing: -2px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hosts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .countdown,
+  .hosts,
+  .schedule,
+  .stats {
+    padding: 48px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 36px;
+    letter-spacing: -1.6px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+
+  .countdown-value {
+    font-size: 48px;
+    letter-spacing: -1.6px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+
+  .stat-value {
+    font-size: 36px;
+    letter-spacing: -1.6px;
+  }
+}
+
+/* --- Animations --- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.countdown-value.tick {
+  animation: pulse 0.3s ease;
+}
