@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Early dark mode injection to prevent flash
+    const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  </script>
 </head>
 <body>
   <!-- Navigation -->
@@ -21,17 +26,28 @@
         <span class="nav-logo-text">World Cup 2026</span>
       </div>
       <div class="nav-links">
-        <a href="#countdown">Countdown</a>
-        <a href="#groups">Groups</a>
-        <a href="#fixtures">Fixtures</a>
-        <a href="#bracket">Bracket</a>
-        <a href="#hosts">Hosts</a>
+        <a href="#countdown" class="nav-link">Countdown</a>
+        <a href="#groups" class="nav-link">Groups</a>
+        <a href="#fixtures" class="nav-link">Fixtures</a>
+        <a href="#bracket" class="nav-link">Bracket</a>
+        <a href="#hosts" class="nav-link">Hosts</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+          <span class="hamburger"></span>
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero reveal">
     <div class="hero-gradient"></div>
     <div class="hero-content">
       <div class="badge">June 11 – July 19, 2026</div>
@@ -47,7 +63,7 @@
   <div class="divider"></div>
 
   <!-- Countdown Section -->
-  <section class="countdown" id="countdown">
+  <section class="countdown reveal" id="countdown">
     <div class="countdown-header">
       <h2 class="countdown-title">Kickoff Countdown</h2>
       <p class="countdown-subtitle">Opening match — Estadio Azteca, Mexico City</p>
@@ -76,9 +92,13 @@
   <div class="divider"></div>
 
   <!-- Groups Section -->
-  <section class="groups" id="groups">
+  <section class="groups reveal" id="groups">
     <h2 class="section-title">Group Stage</h2>
     <p class="section-subtitle">12 groups of 4 teams — Top 2 plus 8 best third-placed teams advance</p>
+    <div class="groups-search">
+      <input type="text" id="group-search" placeholder="Search teams..." class="group-search-input" aria-label="Search teams">
+      <svg class="group-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
     <div class="groups-grid" id="groups-grid">
       <!-- Groups injected by JS -->
     </div>
@@ -88,7 +108,7 @@
   <div class="divider"></div>
 
   <!-- Fixtures Section -->
-  <section class="fixtures" id="fixtures">
+  <section class="fixtures reveal" id="fixtures">
     <h2 class="section-title">Fixtures &amp; Results</h2>
     <p class="section-subtitle">Group stage match schedule</p>
     <div class="fixtures-tabs" id="fixtures-tabs">
@@ -103,7 +123,7 @@
   <div class="divider"></div>
 
   <!-- Knockout Bracket Section -->
-  <section class="bracket" id="bracket">
+  <section class="bracket reveal" id="bracket">
     <h2 class="section-title">Knockout Stage</h2>
     <p class="section-subtitle">Round of 32 through to the Final</p>
     <div class="bracket-container">
@@ -117,7 +137,7 @@
   <div class="divider"></div>
 
   <!-- Hosts Section -->
-  <section class="hosts" id="hosts">
+  <section class="hosts reveal" id="hosts">
     <h2 class="section-title">Host Nations</h2>
     <p class="section-subtitle">Three countries, one tournament</p>
     <div class="hosts-grid">
@@ -146,7 +166,7 @@
   <div class="divider"></div>
 
   <!-- Stats Section -->
-  <section class="stats">
+  <section class="stats reveal">
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-value">48</div>
@@ -167,8 +187,13 @@
     </div>
   </section>
 
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer reveal">
     <div class="footer-inner">
       <p class="footer-text">FIFA World Cup 2026 Countdown — Built with precision</p>
       <p class="footer-meta">Opening match: Thursday, June 11, 2026 at 7:00 PM ET</p>
