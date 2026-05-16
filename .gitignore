@@ -1,0 +1,6 @@
+.vercel
+node_modules/
+screenshots/
+screenshot-check.js
+package.json
+package-lock.json

@@ -79,24 +79,35 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const navLinks = document.querySelector('.nav-links');
 
+function closeMobileMenu() {
+  mobileMenuBtn.classList.remove('active');
+  navLinks.classList.remove('open');
+  document.body.classList.remove('nav-open');
+}
+
 mobileMenuBtn.addEventListener('click', () => {
-  mobileMenuBtn.classList.toggle('active');
-  navLinks.classList.toggle('open');
+  const isOpen = navLinks.classList.toggle('open');
+  mobileMenuBtn.classList.toggle('active', isOpen);
+  document.body.classList.toggle('nav-open', isOpen);
 });
 
 // Close mobile menu on link click
 navLinks.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenuBtn.classList.remove('active');
-    navLinks.classList.remove('open');
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 // Close mobile menu on outside click
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.nav')) {
-    mobileMenuBtn.classList.remove('active');
-    navLinks.classList.remove('open');
+  if (!e.target.closest('.nav') && navLinks.classList.contains('open')) {
+    closeMobileMenu();
+  }
+});
+
+// Close mobile menu on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    closeMobileMenu();
+    mobileMenuBtn.focus();
   }
 });
 
