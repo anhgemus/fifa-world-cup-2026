@@ -110,6 +110,26 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* --- Skip Link (Accessibility) --- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 24px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 /* --- Focus --- */
 :focus-visible {
   outline: 2px solid var(--color-focus);
@@ -1080,6 +1100,27 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-gray-400);
+}
+
+/* Footer Nav */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gray-400);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+  color: var(--color-black);
 }
 
 /* ============================================
